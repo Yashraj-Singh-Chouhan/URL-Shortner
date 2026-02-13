@@ -1,0 +1,83 @@
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+pip-log.txt
+pip-delete-this-directory.txt
+
+# ===== Virtual Environments =====
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# ===== IDE & Editors =====
+.vscode/
+.idea/
+*.swp
+*.swo
+*.swn
+.DS_Store
+*.sublime-project
+*.sublime-workspace
+*.vim
+
+# ===== Environment Variables =====
+.env
+.env.local
+.env.*.local
+
+# ===== Database =====
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+
+# ===== Node.js & Frontend =====
+node_modules/
+npm-debug.log
+yarn-error.log
+dist/
+build/
+.next/
+out/
+
+# ===== Docker =====
+.dockerignore
+docker-compose.override.yml
+
+# ===== Logs =====
+*.log
+logs/
+docker-build.log
+
+# ===== OS Files =====
+.DS_Store
+Thumbs.db
+*.tmp
+
+# ===== Application Data =====
+data/
+backups/
+cache/

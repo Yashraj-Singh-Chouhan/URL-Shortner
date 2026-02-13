@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: url-shortener-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/data:/app/data
+    environment:
+      - PYTHONUNBUFFERED=1
+      - ENVIRONMENT=development
+      - BASE_URL=http://localhost:8000
+      - ALLOWED_ORIGINS=http://localhost,http://127.0.0.1
+      - DATABASE_URL=sqlite:////app/data/shortener.db
+      - LOG_LEVEL=INFO
+    networks:
+      - url-shortener-network
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: url-shortener-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    environment:
+      - VITE_API_URL=http://localhost:8000
+    networks:
+      - url-shortener-network
+    restart: unless-stopped
+
+networks:
+  url-shortener-network:
+    driver: bridge
